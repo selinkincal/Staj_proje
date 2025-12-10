@@ -1,0 +1,298 @@
+{
+  "$defs": {
+    "EgitimDagilimi": {
+      "properties": {
+        "egitim_modulu_adi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Egitim Modulu Adi"
+        },
+        "online_katilimci": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Online Katilimci"
+        },
+        "yuz_yuze_katilimci": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Yuz Yuze Katilimci"
+        }
+      },
+      "required": [
+        "egitim_modulu_adi",
+        "online_katilimci",
+        "yuz_yuze_katilimci"
+      ],
+      "title": "EgitimDagilimi",
+      "type": "object"
+    },
+    "EgitimIstatistik": {
+      "properties": {
+        "egitim_modulu_adi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Egitim Modulu Adi"
+        },
+        "katilimci_sayisi": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Katilimci Sayisi"
+        },
+        "tamamlama_orani": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tamamlama Orani"
+        },
+        "ortalama_basari_puani": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ortalama Basari Puani"
+        }
+      },
+      "required": [
+        "egitim_modulu_adi",
+        "katilimci_sayisi",
+        "tamamlama_orani",
+        "ortalama_basari_puani"
+      ],
+      "title": "EgitimIstatistik",
+      "type": "object"
+    },
+    "Proje": {
+      "properties": {
+        "proje_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proje Id"
+        },
+        "proje_adi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proje Adi"
+        },
+        "proje_takim_lideri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proje Takim Lideri"
+        },
+        "baslangic_tarihi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baslangic Tarihi"
+        },
+        "son_teslim_tarihi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Son Teslim Tarihi"
+        },
+        "durum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Durum"
+        },
+        "aciklama": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Aciklama"
+        }
+      },
+      "required": [
+        "proje_id",
+        "proje_adi",
+        "proje_takim_lideri",
+        "baslangic_tarihi",
+        "son_teslim_tarihi",
+        "durum",
+        "aciklama"
+      ],
+      "title": "Proje",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "baslik": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Baslik"
+    },
+    "yapay_zeka_aciklama": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Yapay Zeka Aciklama"
+    },
+    "proje_sayisi": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Proje Sayisi"
+    },
+    "toplam_kisi": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Toplam Kisi"
+    },
+    "ortalama_puan": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ortalama Puan"
+    },
+    "projeler": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Proje"
+      },
+      "title": "Projeler",
+      "type": "array"
+    },
+    "egitim_istatistikleri": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EgitimIstatistik"
+      },
+      "title": "Egitim Istatistikleri",
+      "type": "array"
+    },
+    "egitim_dagilimlari": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EgitimDagilimi"
+      },
+      "title": "Egitim Dagilimlari",
+      "type": "array"
+    },
+    "metin_icerik": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Metin Icerik"
+    }
+  },
+  "required": [
+    "baslik",
+    "yapay_zeka_aciklama",
+    "proje_sayisi",
+    "toplam_kisi",
+    "ortalama_puan",
+    "metin_icerik"
+  ],
+  "title": "WordDocumentData",
+  "type": "object"
+}

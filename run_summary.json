@@ -1,0 +1,68 @@
+{
+  "run_started": "2025-12-09 18:05:55",
+  "images": [
+    {
+      "image": "staj_belgesi_sayfa_1.png",
+      "page_no": 1,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "duration": 140.67389559745789,
+          "status_code": 200,
+          "saved_file": "ocr_results\\staj_belgesi_sayfa_1_deneme1.json"
+        },
+        {
+          "deneme": 2,
+          "duration": 22.976287841796875,
+          "status_code": 200,
+          "saved_file": "ocr_results\\staj_belgesi_sayfa_1_deneme2.json"
+        }
+      ],
+      "first_ocr_file": "ocr_results\\staj_belgesi_sayfa_1_deneme1.json",
+      "table_count_first": 0,
+      "prompt_file": "prompts\\staj_belgesi_sayfa_1_prompt.txt"
+    },
+    {
+      "image": "staj_belgesi_sayfa_2.png",
+      "page_no": 2,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "duration": 7.0592780113220215,
+          "status_code": 200,
+          "saved_file": "ocr_results\\staj_belgesi_sayfa_2_deneme1.json"
+        },
+        {
+          "deneme": 2,
+          "duration": 9.640579223632812,
+          "status_code": 200,
+          "saved_file": "ocr_results\\staj_belgesi_sayfa_2_deneme2.json"
+        }
+      ],
+      "first_ocr_file": "ocr_results\\staj_belgesi_sayfa_2_deneme1.json",
+      "table_count_first": 3,
+      "prompt_file": "prompts\\staj_belgesi_sayfa_2_prompt.txt"
+    },
+    {
+      "image": "staj_belgesi_sayfa_3.png",
+      "page_no": 3,
+      "denemeler": [
+        {
+          "deneme": 1,
+          "duration": 4.18044376373291,
+          "status_code": 200,
+          "saved_file": "ocr_results\\staj_belgesi_sayfa_3_deneme1.json"
+        },
+        {
+          "deneme": 2,
+          "duration": 4.324906826019287,
+          "status_code": 200,
+          "saved_file": "ocr_results\\staj_belgesi_sayfa_3_deneme2.json"
+        }
+      ],
+      "first_ocr_file": "ocr_results\\staj_belgesi_sayfa_3_deneme1.json",
+      "table_count_first": 1,
+      "prompt_file": "prompts\\staj_belgesi_sayfa_3_prompt.txt"
+    }
+  ]
+}

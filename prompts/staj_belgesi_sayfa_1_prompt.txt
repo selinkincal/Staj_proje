@@ -1,0 +1,366 @@
+
+Aşağıdaki OCR metnini SIKICA (STRICT) JSON formatına dönüştür.
+Sadece JSON döndür, ek açıklama yazma.
+
+SAYFA: 1
+
+OCR METNİ:
+""" Use '|' for column headers.
+
+# YAPAY ZEKA VE BELGE İŞLEME
+
+Yapay zeka (YZ), son yıllarda belge işleme süreçlerinde devrim yaratmıştır. Özellikle Optik Karakter Tanıma
+(OCR) teknolojileri, taranmış veya dijital PDF belgelerinden yapılandırılmış veri çıkarmada kritik bir rol
+oynamaktadır. DeepSeek-OCR gibi yeni nesil modeller, sadece metni değil, aynı zamanda tablolar, listeler
+ve formlar gibi yapısal bilgileri de yüksek doğrulukla ayrıştırabilme yeteneğine sahiptir. Bu yetenekler,
+finans, hukuk ve sağlık sektörlerinde veri giriş otomasyonunu hızlandırmaktadır.
+
+**Türkiye'de Yz Uygulamaları ve Zorluklar**
+
+Türkiye'de yapay zeka uygulamaları, özellikle e-Devlet ve özel sektör finans kuruluşlarında hızla
+yaygınlaşmaktadır. Ancak bu yaygınlaşma, bazı zorlukları da beraberinde getirmektedir. En büyük
+zorluklar, Türkçe'nin dilbilgisi yapısından kaynaklanan doğal dil işleme (NLP) karmaşıklığı ve yüksek
+kaliteli, etiketlenmiş büyük veri setlerinin eksikliğidir. Uluslararası standartlarda geliştirilen OCR
+modellerinin Türkçe karakterler (ç, ğ, ı, ö, ş, ü) üzerindeki performansının test edilmesi, yerel
+adaptasyonun önemini vurgulamaktadır.
+
+DeepSeek-OCR modelini kullanırken, özellikle farklı yazı tipleri ve düşük çözünürlüklü PDF taramaları ile
+ne kadar başarılı olduğu gözlemlenmelidir. Modelin JSON çıktı formatına doğru bir şekilde dönüştürülüp
+dönüştürülemeyeceği ise nihai başarının anahtarıdır.
+
+## Yeni Nesil Ocr Sistemlerinde Başarım Kriterleri
+
+Deep learning tabanlı Yeni Nesil OCR sistemlerinin başarısı, yalnızca metin tanıma doğruluğuyla sınırlı
+değildir. Özellikle Türkçe gibi morfolojik açıdan zengin dillerde, kelime hata oranı ve yapısal bilgi çıkarma
+yeteneği kritik önem taşır. Bir OCR modelinin belge üzerindeki tablo sınırlarını, hücre birleştirmelerini ve
+başlık-veri ilişkilerini doğru bir şekilde haritalandırması gerekir. PDF'e dönüştürdüğünüz Word belgenizdeki
+**biçimlendirme oynamaları (kalın metin, farklı yazı tipleri, renklendirme) bu yapısal algılama becerisini**
+test etmek için idealdir.
+
+Bu yapısal doğruluğu ölçmek için kullanılan standart bir metrik, F1 Skoru'dur. F1 Skoru, modelin hem
+doğru pozitifleri ne kadar yakaladığını hem de gerçekten doğru olan tüm öğeleri ne kadar bulabildiğini)
+birleştirir. DeepSeek-OCR gibi modellerin açık kaynak topluluğu tarafından sunulan hazır betikleri
+incelemek, bu metrikleri nasıl uygulayacağınız konusunda size yol gösterecektir.
+
+Ayrıca, modelin çıkarılan ham veriyi hedef JSON şemasına dönüştürürken gösterdiği performans, pratik
+uygulamadaki gerçek başarısını gösterir. DSPy ile yaptığınız çalışma, bu son dönüşüm aşamasının ne
+kadar verimli olduğunu ölçecektir.
+
+## Model Eğitim Verisi ve Türkçe Desteği
+
+DeepSeek-OCR'ın kullandığı eğitim verileri büyük ölçüde İngilizce ve Çince dillerine odaklanmıştır. Bu
+durum, Türkçe karakter setinin (Örn: I/İ, Ç/ç, Ğ/ğ) ve karmaşık bileşik kelimelerin doğru tanınmasında
+bazen beklenmedik hatalara yol açabilir. Bu nedenle, projenizdeki temel amaç, bu modelin Türkçe bir iş
+**belgesindeki performansını deneysel olarak ortaya koymaktır. PDF'i bir görüntüye çevirirken seçtiğiniz DPI**
+değeri, OCR'ın başlangıçtaki başarı oranını doğrudan etkileyen teknik bir parametredir. Yüksek DPI (Örn:
+300 DPI üzeri) genellikle daha iyi sonuç verir."""
+
+KURALLAR:
+1) Çıktı WordDocumentData JSON Schema'sına birebir uyacak.
+2) Eksik alanlar null olsun.
+3) Tarihler GG.AA.YYYY formatında olsun.
+4) Yüzde değerlerinden % kaldır (85% -> 85).
+5) Tablolar 'projeler', 'egitim_istatistikleri' veya 'egitim_dagilimlari' içinde yapılandırılsın.
+6) Sadece OCR içindeki veriyi kullan; tahmin etme.
+
+JSON SCHEMA:
+{
+  "$defs": {
+    "EgitimDagilimi": {
+      "properties": {
+        "egitim_modulu_adi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Egitim Modulu Adi"
+        },
+        "online_katilimci": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Online Katilimci"
+        },
+        "yuz_yuze_katilimci": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Yuz Yuze Katilimci"
+        }
+      },
+      "required": [
+        "egitim_modulu_adi",
+        "online_katilimci",
+        "yuz_yuze_katilimci"
+      ],
+      "title": "EgitimDagilimi",
+      "type": "object"
+    },
+    "EgitimIstatistik": {
+      "properties": {
+        "egitim_modulu_adi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Egitim Modulu Adi"
+        },
+        "katilimci_sayisi": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Katilimci Sayisi"
+        },
+        "tamamlama_orani": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tamamlama Orani"
+        },
+        "ortalama_basari_puani": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ortalama Basari Puani"
+        }
+      },
+      "required": [
+        "egitim_modulu_adi",
+        "katilimci_sayisi",
+        "tamamlama_orani",
+        "ortalama_basari_puani"
+      ],
+      "title": "EgitimIstatistik",
+      "type": "object"
+    },
+    "Proje": {
+      "properties": {
+        "proje_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proje Id"
+        },
+        "proje_adi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proje Adi"
+        },
+        "proje_takim_lideri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proje Takim Lideri"
+        },
+        "baslangic_tarihi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baslangic Tarihi"
+        },
+        "son_teslim_tarihi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Son Teslim Tarihi"
+        },
+        "durum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Durum"
+        },
+        "aciklama": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Aciklama"
+        }
+      },
+      "required": [
+        "proje_id",
+        "proje_adi",
+        "proje_takim_lideri",
+        "baslangic_tarihi",
+        "son_teslim_tarihi",
+        "durum",
+        "aciklama"
+      ],
+      "title": "Proje",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "baslik": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Baslik"
+    },
+    "yapay_zeka_aciklama": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Yapay Zeka Aciklama"
+    },
+    "proje_sayisi": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Proje Sayisi"
+    },
+    "toplam_kisi": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Toplam Kisi"
+    },
+    "ortalama_puan": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ortalama Puan"
+    },
+    "projeler": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Proje"
+      },
+      "title": "Projeler",
+      "type": "array"
+    },
+    "egitim_istatistikleri": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EgitimIstatistik"
+      },
+      "title": "Egitim Istatistikleri",
+      "type": "array"
+    },
+    "egitim_dagilimlari": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EgitimDagilimi"
+      },
+      "title": "Egitim Dagilimlari",
+      "type": "array"
+    },
+    "metin_icerik": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Metin Icerik"
+    }
+  },
+  "required": [
+    "baslik",
+    "yapay_zeka_aciklama",
+    "proje_sayisi",
+    "toplam_kisi",
+    "ortalama_puan",
+    "metin_icerik"
+  ],
+  "title": "WordDocumentData",
+  "type": "object"
+}
+
+Şimdi bu şemaya uyan tek bir JSON nesnesi üret. SADECE JSON döndür.

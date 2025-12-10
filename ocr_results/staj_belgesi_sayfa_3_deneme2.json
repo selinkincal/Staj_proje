@@ -1,0 +1,11 @@
+{
+  "image": "images\\staj_belgesi_sayfa_3.png",
+  "deneme": 2,
+  "duration": 4.324906826019287,
+  "status_code": 200,
+  "ok": true,
+  "text": " Use '|' for column headers.\n\n|Proj e ID|Proje Adı|Proje Takım Lideri|Başlangı ç Tarihi|Son Teslim Tarihi|Durum|Açıklama|\n|---|---|---|---|---|---|---|\n|PROJ -001|Envanter Analizi Otomasyon u|Elif Demir|15.11.202 5|15.02.202 6|Devam Ediyor|Makine öğrenimi algoritmaları ile stok tahmini optimizasyo nu hedefleniyor.|\n|PROJ -002|Müşteri Geri Bildirim Raporu|Mehm et Akın|01.12.202 5|30.01.202 6|Başladı|NLP kullanarak sosyal medya ve e- posta geri bildirimlerini n duygu analizi.|\n|PROJ -003|Siber Güvenlik Denetimi|Canan Özsoy|20.10.202 5|20.11.202 5|Tamamlan dı|Tüm sunucu altyapısının zafiyet testleri ve raporlanmas ı.|\n|PROJ -004|Büyük Veri Altyapı Güncelleme si|Firat Güneş|05.12.202 5|01.03.202 6|Planlandı|Mevcut veri gölünün Spark 3.0 entegrasyon u.|",
+  "raw_json": {
+    "text": " Use '|' for column headers.\n\n|Proj e ID|Proje Adı|Proje Takım Lideri|Başlangı ç Tarihi|Son Teslim Tarihi|Durum|Açıklama|\n|---|---|---|---|---|---|---|\n|PROJ -001|Envanter Analizi Otomasyon u|Elif Demir|15.11.202 5|15.02.202 6|Devam Ediyor|Makine öğrenimi algoritmaları ile stok tahmini optimizasyo nu hedefleniyor.|\n|PROJ -002|Müşteri Geri Bildirim Raporu|Mehm et Akın|01.12.202 5|30.01.202 6|Başladı|NLP kullanarak sosyal medya ve e- posta geri bildirimlerini n duygu analizi.|\n|PROJ -003|Siber Güvenlik Denetimi|Canan Özsoy|20.10.202 5|20.11.202 5|Tamamlan dı|Tüm sunucu altyapısının zafiyet testleri ve raporlanmas ı.|\n|PROJ -004|Büyük Veri Altyapı Güncelleme si|Firat Güneş|05.12.202 5|01.03.202 6|Planlandı|Mevcut veri gölünün Spark 3.0 entegrasyon u.|"
+  }
+}

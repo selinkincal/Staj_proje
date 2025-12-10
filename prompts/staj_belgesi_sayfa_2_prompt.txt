@@ -1,0 +1,353 @@
+
+Aşağıdaki OCR metnini SIKICA (STRICT) JSON formatına dönüştür.
+Sadece JSON döndür, ek açıklama yazma.
+
+SAYFA: 2
+
+OCR METNİ:
+""" Use '|' for column headers.
+
+## Çıkarım Sonrası Veri Kalitesi Kontrolü
+
+OCR işlemi nadiren %100 doğrulukla sonuçlanır. Bu nedenle, çıkarım sonrası bir hata analizi ve düzeltme
+**mekanizması zorunludur. Projenizin ikinci aşaması olan JSON dönüşümünde, DSPy'nin gücü burada**
+devreye girer.
+
+DSPy, LLM'tere yalnızca veriyi dönüştürme değil, aynı zamanda çıktıyı kendi kendine doğrulama (selfcorrection) talimatı verme yeteneği sunar. Örneğin, DeepSeek-OCR'dan gelen tablonun bir hücresinde
+"15.11.2025" yerine hatalı olarak "15/11/2O25" yazıyorsa, DSPy'yi yöneten LLM'e şu kuralı verebilirsiniz:
+"Tarih' alanındaki veriler daima 'GG.AA.YYYY' formatında olmalıdır. Bu kurala uymayan veriyi, mantık
+_yürüterek düzelt."_
+
+Bu, staj görevinizin en değerli kısmıdır; OCR'dan gelen gürültülü (noisy) veriyi, LLM (DSPy aracılığıyla)
+kullanarak temiz, yapılandırılmış ve kurala uygun üretim kalitesinde JSON verisine dönüştürme sürecini
+modellemek.
+
+|Proje Adı|Sorumlu Kişi|Başlangıç Tarihi|Durum|
+|---|---|---|---|
+|Envanter Analizi Otomasyonu|Elif Demir|15.11.2025|Devam Ediyor|
+|Müşteri Geri Bildirim Raporu|Mehmet Akın|01.12.2025|Başladı|
+|Siber Güvenlik Denetimi|Canan Özsoy|20.10.2025|Tamamlandı|
+
+|Eğitim Modülü|Katılımcı Sayısı|Tamamlama Oranı|Ortalama Başarı Puanı|
+|---|---|---|---|
+|NLP Temelleri|45|85%|78|
+|Bulut Bilişim (Azure/AWS)|62|70%|65|
+|Python ve Veri Analizi|71|95%|92|
+
+|Col1|Col2|Online|Yüz Yüze|
+|---|---|---|---|
+|Eğitim Modülü|Katılımcı Sayısı|Eğitim Bölgesi (Hücre Birleştirme Örneği)|Ortalama Başarı Puanı|
+|NLP Temelleri|45|30 kişi|15 kişi|
+|Bulut Bilişim (Azure/AWS)|62|50 kişi|12 kişi|
+|Python ve Veri Analizi|71|71 kişi|0 kişi|
+|İleri GPU Programlama|18|10 kişi|8|"""
+
+KURALLAR:
+1) Çıktı WordDocumentData JSON Schema'sına birebir uyacak.
+2) Eksik alanlar null olsun.
+3) Tarihler GG.AA.YYYY formatında olsun.
+4) Yüzde değerlerinden % kaldır (85% -> 85).
+5) Tablolar 'projeler', 'egitim_istatistikleri' veya 'egitim_dagilimlari' içinde yapılandırılsın.
+6) Sadece OCR içindeki veriyi kullan; tahmin etme.
+
+JSON SCHEMA:
+{
+  "$defs": {
+    "EgitimDagilimi": {
+      "properties": {
+        "egitim_modulu_adi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Egitim Modulu Adi"
+        },
+        "online_katilimci": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Online Katilimci"
+        },
+        "yuz_yuze_katilimci": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Yuz Yuze Katilimci"
+        }
+      },
+      "required": [
+        "egitim_modulu_adi",
+        "online_katilimci",
+        "yuz_yuze_katilimci"
+      ],
+      "title": "EgitimDagilimi",
+      "type": "object"
+    },
+    "EgitimIstatistik": {
+      "properties": {
+        "egitim_modulu_adi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Egitim Modulu Adi"
+        },
+        "katilimci_sayisi": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Katilimci Sayisi"
+        },
+        "tamamlama_orani": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tamamlama Orani"
+        },
+        "ortalama_basari_puani": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ortalama Basari Puani"
+        }
+      },
+      "required": [
+        "egitim_modulu_adi",
+        "katilimci_sayisi",
+        "tamamlama_orani",
+        "ortalama_basari_puani"
+      ],
+      "title": "EgitimIstatistik",
+      "type": "object"
+    },
+    "Proje": {
+      "properties": {
+        "proje_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proje Id"
+        },
+        "proje_adi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proje Adi"
+        },
+        "proje_takim_lideri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proje Takim Lideri"
+        },
+        "baslangic_tarihi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baslangic Tarihi"
+        },
+        "son_teslim_tarihi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Son Teslim Tarihi"
+        },
+        "durum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Durum"
+        },
+        "aciklama": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Aciklama"
+        }
+      },
+      "required": [
+        "proje_id",
+        "proje_adi",
+        "proje_takim_lideri",
+        "baslangic_tarihi",
+        "son_teslim_tarihi",
+        "durum",
+        "aciklama"
+      ],
+      "title": "Proje",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "baslik": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Baslik"
+    },
+    "yapay_zeka_aciklama": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Yapay Zeka Aciklama"
+    },
+    "proje_sayisi": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Proje Sayisi"
+    },
+    "toplam_kisi": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Toplam Kisi"
+    },
+    "ortalama_puan": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ortalama Puan"
+    },
+    "projeler": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Proje"
+      },
+      "title": "Projeler",
+      "type": "array"
+    },
+    "egitim_istatistikleri": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EgitimIstatistik"
+      },
+      "title": "Egitim Istatistikleri",
+      "type": "array"
+    },
+    "egitim_dagilimlari": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EgitimDagilimi"
+      },
+      "title": "Egitim Dagilimlari",
+      "type": "array"
+    },
+    "metin_icerik": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Metin Icerik"
+    }
+  },
+  "required": [
+    "baslik",
+    "yapay_zeka_aciklama",
+    "proje_sayisi",
+    "toplam_kisi",
+    "ortalama_puan",
+    "metin_icerik"
+  ],
+  "title": "WordDocumentData",
+  "type": "object"
+}
+
+Şimdi bu şemaya uyan tek bir JSON nesnesi üret. SADECE JSON döndür.
